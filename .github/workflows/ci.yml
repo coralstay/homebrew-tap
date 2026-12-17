@@ -41,5 +41,6 @@ jobs:
           mkdir -p "$(dirname "$TAP_DIR")"
           rm -rf "$TAP_DIR"
           ln -s "$PWD" "$TAP_DIR"
+          brew trust coralstay/tap || true
           brew style coralstay/tap
           brew audit --cask coralstay/tap/enclave-ssh-queue
