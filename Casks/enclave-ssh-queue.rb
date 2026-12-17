@@ -1,10 +1,10 @@
 cask "enclave-ssh-queue" do
-  version "0.2.0"
-  sha256 "5d1f74df771b620f6261a1eb72239ccbffb563d81a048ffa9e4df085f52914fd"
+  version "0.5.2"
+  sha256 "446ce660279dbb836ea2e5b3cf9eda6ee44c6333c09b273f640820b2b8dd7f8c"
 
   url "https://github.com/coralstay/enclave-ssh-queue/releases/download/v#{version}/EnclaveSSHQueue-#{version}-macos-arm64.zip"
   name "Enclave SSH Queue"
-  desc "Apple Secure Enclave SSH agent with Touch ID toggle and click-to-approve outbox"
+  desc "Apple Secure Enclave SSH agent with Touch ID toggle, identity module, and outbox"
   homepage "https://github.com/coralstay/enclave-ssh-queue"
 
   depends_on arch: :arm64
@@ -26,7 +26,8 @@ cask "enclave-ssh-queue" do
     This release is ad-hoc signed with Hardened Runtime (not Apple notarized yet).
     Remove the quarantine attribute before first launch:
       xattr -dr com.apple.quarantine "#{appdir}/EnclaveSSHQueue.app"
-    Then register login autostart if desired:
+    Then register login autostart and pre-connect git gate if desired:
       "#{appdir}/EnclaveSSHQueue.app/Contents/MacOS/enclave-ssh-queue" autostart install
+      "#{appdir}/EnclaveSSHQueue.app/Contents/MacOS/enclave-ssh-queue" gate install
   EOS
 end
