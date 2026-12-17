@@ -1,0 +1,45 @@
+# ---
+# title: ci
+# description: Homebrew Tap Cask 문법·스타일·감사 자동 검증 워크플로
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-12-17'
+# updated_date: '2026-12-17'
+# ---
+# [왜] Casks/*.rb 변경 시 Ruby 문법 오류와 Homebrew Cask 스타일·메타데이터 위반을 푸시 전에 차단한다.
+# [동작] macos-15 러너에서 ruby -c 문법 검사, 임시 탭 링크 후 brew style 및 brew audit --cask를 실행한다.
+# [확인] actionlint 정적 검사 및 GitHub Actions 실행으로 확인한다.
+# [한계] 실제 .app 실행과 Secure Enclave 동작은 대상 앱 저장소 및 로컬 Mac에서 검증한다.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-casks:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Ruby syntax
+        run: |
+          for file in Casks/*.rb; do
+            ruby -c "$file"
+          done
+
+      - name: Register local tap and run brew style / audit
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/coralstay/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$PWD" "$TAP_DIR"
+          brew style coralstay/tap
+          brew audit --cask coralstay/tap/enclave-ssh-queue
