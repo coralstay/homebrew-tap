@@ -24,9 +24,9 @@ cask "enclave-ssh-queue" do
 
   caveats <<~EOS
     This release is ad-hoc signed with Hardened Runtime (not Apple notarized yet).
-    If macOS Gatekeeper blocks launch, run:
+    Remove the quarantine attribute before first launch:
       xattr -dr com.apple.quarantine "#{appdir}/EnclaveSSHQueue.app"
-    Or install with:
-      brew install --cask --no-quarantine coralstay/tap/enclave-ssh-queue
+    Then register login autostart if desired:
+      "#{appdir}/EnclaveSSHQueue.app/Contents/MacOS/enclave-ssh-queue" autostart install
   EOS
 end

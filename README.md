@@ -23,7 +23,9 @@ updated_date: '2026-12-17'
 ```bash
 brew tap coralstay/tap
 brew trust --cask coralstay/tap/enclave-ssh-queue
-brew install --cask --no-quarantine coralstay/tap/enclave-ssh-queue
+brew install --cask coralstay/tap/enclave-ssh-queue
+xattr -dr com.apple.quarantine /Applications/EnclaveSSHQueue.app
+/Applications/EnclaveSSHQueue.app/Contents/MacOS/enclave-ssh-queue autostart install
 ```
 
 ## 업그레이드 · 제거
