@@ -1,20 +1,28 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repository": "coralstay/homebrew-tap",
-  "mode": "tool",
+  "project_type": "meta_ops",
+  "documents": {
+    "security": "docs/security-boundary.md",
+    "docs_index": "docs/README.md",
+    "cicd": ".github/workflows/ci.yml",
+    "verification": "docs/docsync/VERIFICATION.md"
+  },
+  "readme_format": {
+    "files": [
+      "README.md",
+      "docs/README.md",
+      "docs/security-boundary.md",
+      "docs/docsync/VERIFICATION.md"
+    ],
+    "check_summary_card": true,
+    "check_sections": true,
+    "forbid_heading_emoji": true,
+    "check_relative_links": true,
+    "check_tables": true
+  },
   "facts_output": "docs/docsync/facts.v1.json",
   "evidence_output": "docs/docsync/evidence.v1.json",
   "verification_doc": "docs/docsync/VERIFICATION.md",
-  "legacy_dir": "docs/.legacy",
-  "claim_lint": {
-    "files": [
-      "README.md"
-    ],
-    "check_relative_links": true,
-    "check_make_targets": false,
-    "check_format_spec": true
-  },
-  "live_code": {
-    "workflow_dir": ".github/workflows"
-  }
+  "legacy_dir": "docs/.legacy"
 }
