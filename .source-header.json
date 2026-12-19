@@ -1,5 +1,10 @@
 {
   "exclude": [
-    "Casks/**"
+    "Casks/**",
+    "docs/docsync/facts.v1.json",
+    "docs/docsync/evidence.v1.json",
+    "docs/.legacy/**",
+    "**/.legacy/**",
+    "**/*.legacy"
   ]
 }
