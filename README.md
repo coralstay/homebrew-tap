@@ -27,7 +27,7 @@ updated_date: '2026-12-24'
 배포 흐름은 Cask 명세 정의, 지속적 통합 검증, 로컬 macOS 설치·격리 해제의 3단계로 구성됩니다.
 
 - **Cask 정의 ([`Casks/enclave-ssh-queue.rb`](Casks/enclave-ssh-queue.rb))**: 릴리스 `sha256` 해시 고정, `arm64`·`macos :sonoma` 제한, `.app`·실행 바이너리 연결, `uninstall`·`zap` 정리 경로를 선언합니다.
-- **자동 검증 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))**: `macos-15-intel` 러너에서 `ruby -c`, `brew style coralstay/tap`, `brew audit --cask --arch=arm`을 실행합니다.
+- **자동 검증 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))**: `ubuntu-latest` 러너의 Homebrew에서 `ruby -c`, `brew style coralstay/tap`, `brew audit --cask --os=sonoma --arch=arm`을 실행합니다.
 
 | 패키지 | 종류 | 원본 저장소 | 설명 |
 | :--- | :--- | :--- | :--- |
@@ -40,7 +40,7 @@ homebrew-tap/
 ├── Casks/
 │   └── enclave-ssh-queue.rb     # Cask 0.6.0 정의 (arm64 · macos sonoma · uninstall · zap)
 ├── .github/workflows/
-│   └── ci.yml                   # macos-15-intel 러너 ruby -c · brew style · brew audit 검증
+│   └── ci.yml                   # ubuntu-latest 러너 ruby -c · brew style · brew audit 검증
 ├── docs/
 │   ├── README.md                # 저장소 전체 문서 색인
 │   ├── security-boundary.md     # sha256 · ad-hoc 서명 · 격리 해제 · CI 권한 경계

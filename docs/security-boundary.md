@@ -30,4 +30,4 @@ updated_date: '2026-12-24'
 ## 3. 지속적 통합 워크플로 권한 경계
 
 - **최소 권한**: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)은 `permissions: contents: read` 읽기 전용 권한만 사용하며 쓰기 토큰이나 배포 비밀 키를 요구하지 않습니다.
-- **정적 검증**: `macos-15-intel` 러너에서 `ruby -c`, `brew style coralstay/tap`, `brew audit --cask --arch=arm coralstay/tap/enclave-ssh-queue`를 실행해 문법과 Homebrew Cask 규칙 위반을 차단합니다.
+- **정적 검증**: `ubuntu-latest` 러너의 Homebrew에서 `ruby -c`, `brew style coralstay/tap`, `brew audit --cask --os=sonoma --arch=arm coralstay/tap/enclave-ssh-queue`를 실행해 문법과 Homebrew Cask 규칙 위반을 차단합니다.

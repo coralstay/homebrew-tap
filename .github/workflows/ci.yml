@@ -8,7 +8,7 @@
 # updated_date: '2026-12-24'
 # ---
 # [왜] Casks/*.rb 변경 시 Ruby 문법 오류와 Homebrew Cask 스타일·메타데이터 위반을 푸시 전에 차단한다.
-# [동작] macos-15-intel 러너에서 ruby -c 문법 검사, 임시 탭 링크 후 brew style 및 brew audit --cask --arch=arm을 실행한다.
+# [동작] ubuntu-latest 러너의 사전 설치된 Homebrew에서 ruby -c 문법 검사, 임시 탭 링크 후 brew style 및 brew audit --cask --os=sonoma --arch=arm을 실행한다.
 # [확인] actionlint 정적 검사 및 GitHub Actions 실행으로 확인한다.
 # [한계] 실제 .app 실행과 Secure Enclave 동작은 대상 앱 저장소 및 로컬 Mac에서 검증한다.
 
@@ -24,11 +24,11 @@ permissions:
 
 jobs:
   audit-casks:
-    runs-on: macos-15-intel
-    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check Ruby syntax
         run: |
@@ -38,10 +38,11 @@ jobs:
 
       - name: Register local tap and run brew style / audit
         run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           TAP_DIR="$(brew --repository)/Library/Taps/coralstay/homebrew-tap"
           mkdir -p "$(dirname "$TAP_DIR")"
           rm -rf "$TAP_DIR"
           ln -s "$PWD" "$TAP_DIR"
           brew trust coralstay/tap || true
           brew style coralstay/tap
-          brew audit --cask --arch=arm coralstay/tap/enclave-ssh-queue
+          brew audit --cask --os=sonoma --arch=arm coralstay/tap/enclave-ssh-queue
