@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-24'
 ---
 <!--
 [왜] 패키지 배포 저장소는 외부 릴리스 아카이브를 로컬 macOS 시스템에 설치하므로 체크섬 검증, 서명·격리 상태, 제거 범위, 자동화 권한 경계를 명확히 분리해야 한다.
@@ -30,4 +30,4 @@ updated_date: '2026-12-19'
 ## 3. 지속적 통합 워크플로 권한 경계
 
 - **최소 권한**: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)은 `permissions: contents: read` 읽기 전용 권한만 사용하며 쓰기 토큰이나 배포 비밀 키를 요구하지 않습니다.
-- **정적 검증**: `macos-15` 러너에서 `ruby -c`, `brew style coralstay/tap`, `brew audit --cask coralstay/tap/enclave-ssh-queue`를 실행해 문법과 Homebrew Cask 규칙 위반을 차단합니다.
+- **정적 검증**: `macos-15-intel` 러너에서 `ruby -c`, `brew style coralstay/tap`, `brew audit --cask --arch=arm coralstay/tap/enclave-ssh-queue`를 실행해 문법과 Homebrew Cask 규칙 위반을 차단합니다.
