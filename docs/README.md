@@ -22,5 +22,5 @@ updated_date: '2026-12-19'
 | **보안** | 보안 · 권한 경계 | [`docs/security-boundary.md`](security-boundary.md) | `sha256` 무결성, `ad-hoc` 서명·격리 해제, `zap` 정리 범위, CI 최소 권한 |
 | **검증** | 실측 검증 리포트 | [`docs/docsync/VERIFICATION.md`](docsync/VERIFICATION.md) | `docsync` 기계 검증 결과 및 재현 명령 |
 | **원장** | 사실 원장 · 증거 | [`docs/docsync/facts.v1.json`](docsync/facts.v1.json) | `VERIFICATION.md` 생성에 사용되는 순수 결정론 JSON 원장 |
-| **패키지** | Cask 정의 | [`Casks/enclave-ssh-queue.rb`](../Casks/enclave-ssh-queue.rb) | `enclave-ssh-queue` 버전 `0.5.2` 설치·제거·`caveats` 정의 |
+| **패키지** | Cask 정의 | [`Casks/enclave-ssh-queue.rb`](../Casks/enclave-ssh-queue.rb) | `enclave-ssh-queue` 버전 `0.6.0` 설치·제거·`caveats` 정의 |
 | **자동화** | 지속적 통합 워크플로 | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | `ruby -c`, `brew style`, `brew audit --cask` 검증 파이프라인 |

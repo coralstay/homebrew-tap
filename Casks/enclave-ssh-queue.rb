@@ -1,6 +1,6 @@
 cask "enclave-ssh-queue" do
-  version "0.5.2"
-  sha256 "446ce660279dbb836ea2e5b3cf9eda6ee44c6333c09b273f640820b2b8dd7f8c"
+  version "0.6.0"
+  sha256 "ff7caf5965e03c17d0bde0968b24d653a793cb20dade0c320352f0cb33b58059"
 
   url "https://github.com/coralstay/enclave-ssh-queue/releases/download/v#{version}/EnclaveSSHQueue-#{version}-macos-arm64.zip"
   name "Enclave SSH Queue"

@@ -18,7 +18,7 @@ updated_date: '2026-12-19'
 
 ## 1. 아티팩트 무결성 및 신뢰 경계
 
-- **해시 고정**: [`Casks/enclave-ssh-queue.rb`](../Casks/enclave-ssh-queue.rb)는 릴리스 아카이브(`EnclaveSSHQueue-0.5.2-macos-arm64.zip`)의 `sha256` 다이제스트를 명시해 다운로드 변조를 차단합니다.
+- **해시 고정**: [`Casks/enclave-ssh-queue.rb`](../Casks/enclave-ssh-queue.rb)는 릴리스 아카이브(`EnclaveSSHQueue-0.6.0-macos-arm64.zip`)의 `sha256` 다이제스트를 명시해 다운로드 변조를 차단합니다.
 - **실행 환경 제한**: `depends_on arch: :arm64` 및 `depends_on macos: :sonoma` 선언으로 Apple Silicon 및 macOS Sonoma 이상 환경으로 설치 대상을 제한합니다.
 - **탭 신뢰 등록**: 설치 전 `brew trust --cask coralstay/tap/enclave-ssh-queue` 명령으로 사용자 신뢰 상태를 명시적으로 확인합니다.
 
